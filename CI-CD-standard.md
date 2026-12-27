@@ -53,7 +53,7 @@ Move to Beta when public use starts and GA before people rely on the service, in
 | Tools · Bigboard | Alpha | Read-only dashboard in `bigboard/`. Work remains available in GitHub |
 | Woodblock | Alpha | Read-only pilot directory and initiative homepage. Linked tools operate independently |
 | Tools · Public Code | Alpha | Static pilot directory and redirect in `public-code/`. The linked services remain independently available |
-| Tools · Harbormaster Forecast | Alpha | Forecast pilot in `harbormaster-forecast/` and its `wind-and-tide/` redirect |
+| Tools · Harbormaster Forecast | Retired | Static notices in `harbormaster-forecast/` and `wind-and-tide/`, released as Alpha. Retired December 27, 2026 |
 | Tools · Weather Station | Alpha | Read-only display of the harbor weather station in `weather-station/`. The Data Catalog keeps the readings |
 | Tools · Agents | Alpha | Read-only page in `agents/` on connecting an AI assistant to the Data Catalog. The server runs independently |
 | Tools · Water Level | GA | Operational readings in `water-level/` |
@@ -91,6 +91,24 @@ No public impact: Only test coverage changed.
 ```
 
 Write one plain sentence of 12 to 200 characters about what people can now do. WoodBlock publishes it under Recent updates within about an hour of a verified release, without another review. Review the sentence with the PR. If a merged PR has no line, add one to its description. In WoodBlock itself, append to `updates.json` instead.
+
+## Retiring a tool
+
+A person decides to retire a tool and sets the end date. Agents may propose it and do the work after approval.
+
+1. **Record the decision.** Search every Town repository, WoodBlock, the Town website and Notion for the tool's ID, its current address and any older address that redirects to it. List what embeds or links to it, what uses its code or data, and what people lose. Name the replacement.
+2. **Hide it and give notice.** Remove it from WoodBlock. Point embeds and links to the replacement. Close its open pull requests and stop new work. Show the end date and the replacement on the tool until it ends.
+3. **Turn it off.** Record its last working production commit in the notice's README. Replace the tool with a static notice at each of its addresses that says it is retired and links to the replacement. Never leave a dead address or redirect people to a different tool without telling them.
+4. **Clean up.** Remove its Bigboard row, its application code and any checks that require that code. Change shared release checks first, through the maintenance route, so that other tools can still be released. Mark it Retired in the table above.
+5. **Verify.** Check each old address, the replacement and one release of another tool in the same repository.
+
+| Level | Usual notice |
+| --- | --- |
+| Alpha | Two weeks |
+| Beta | 30 days |
+| GA | 90 days |
+
+The person who approves the retirement can shorten the notice, for example when nobody else uses the tool. Keep data feeds and scheduled jobs until a search shows that nothing else reads them. Stopping one is a separate decision. Never delete the repository or its history, which are Town records. To bring a tool back, restore its folder from the recorded commit through a checked pull request.
 
 ## Verification and recovery
 
