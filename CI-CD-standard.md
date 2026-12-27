@@ -23,7 +23,7 @@ enrolled=$(gh api -H 'Accept: application/vnd.github.raw+json' \
     | select(.name as $name | $enrolled | has($name) | not) | [.visibility, .html_url] | @tsv'
 ```
 
-For each unlisted public project, give its name and GitHub link in your update, mention that CI/CD setup is pending and check [Bigboard](https://town-of-provincetown.github.io/tools/bigboard/) after its next refresh. Report a missing entry if it still does not appear. Bigboard discovers public repositories even before their release branches exist. A listing alone does not confirm release protection.
+For each unlisted public project, give its name and GitHub link in your update, and mention that CI/CD setup is pending. [BigBoard](https://town-of-provincetown.github.io/woodblock/#/bigboard) lists finished public tools only. Add the project there when it is one. A listing alone does not confirm release protection.
 
 Keep private repository details in authorized private conversations. Leave onboarding manual. Discovery alone does not authorize adding files, changing settings, creating branches or installing apps. Continue unrelated work.
 
@@ -50,7 +50,7 @@ Move to Beta when public use starts and GA before people rely on the service, in
 | Data Catalog | GA | Operational datasets used by consequential applications |
 | Tools · Bid Manager | Alpha | Experimental bid workflow in `bid-manager/` |
 | Tools · Lex Lean | Alpha | Experimental reader in `lex-lean/` |
-| Tools · Bigboard | Alpha | Read-only dashboard in `bigboard/`. Work remains available in GitHub |
+| Tools · BigBoard | Alpha | Script and sync job in `bigboard/` that supply WoodBlock's status page. Its standalone page was retired December 27, 2026, and shows a static notice |
 | Woodblock | Alpha | Read-only pilot directory and initiative homepage. Linked tools operate independently |
 | Tools · Public Code | Alpha | Static pilot directory and redirect in `public-code/`. The linked services remain independently available |
 | Tools · Harbormaster Forecast | Retired | Static notices in `harbormaster-forecast/` and `wind-and-tide/`, released as Alpha. Retired December 27, 2026 |
@@ -99,7 +99,7 @@ A person decides to retire a tool and sets the end date. Agents may propose it a
 1. **Record the decision.** Search every Town repository, WoodBlock, the Town website and Notion for the tool's ID, its current address and any older address that redirects to it. List what embeds or links to it, what uses its code or data, and what people lose. Name the replacement.
 2. **Hide it and give notice.** Remove it from WoodBlock. Point embeds and links to the replacement. Close its open pull requests and stop new work. Show the end date and the replacement on the tool until it ends.
 3. **Turn it off.** Record its last working production commit in the notice's README. Replace the tool with a static notice at each of its addresses that says it is retired and links to the replacement. Never leave a dead address or redirect people to a different tool without telling them.
-4. **Clean up.** Remove its Bigboard row, its application code and any checks that require that code. Change shared release checks first, through the maintenance route, so that other tools can still be released. Mark it Retired in the table above.
+4. **Clean up.** Remove its BigBoard row, its application code and any checks that require that code. Change shared release checks first, through the maintenance route, so that other tools can still be released. Mark it Retired in the table above.
 5. **Verify.** Check each old address, the replacement and one release of another tool in the same repository.
 
 | Level | Usual notice |
